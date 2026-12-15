@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>忘年会記念GI</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:sans-serif;
+}
+
+body{
+margin:0;
+background:#0f172a;
+color:white;
+text-align:center;
+}
+
+header{
+background:linear-gradient(90deg,#d4af37,#ffd700);
+color:black;
+padding:16px;
+font-size:28px;
+font-weight:bold;
+}
+
+.card{
+margin:12px;
+padding:15px;
+background:#1e293b;
+border-radius:12px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:5px 0;
+border-radius:8px;
+border:none;
+}
+
+button{
+padding:14px 24px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#d4af37;
+font-weight:bold;
+margin-top:10px;
+}
+
+button:active{
+transform:scale(0.98);
+}
+
+#countdown{
+font-size:72px;
+font-weight:bold;
+margin:20px;
+color:#ffd700;
+}
+
+#commentary{
+font-size:22px;
+min-height:80px;
+padding:10px;
+}
+
+.track{
+margin:10px;
+}
+
+.lane{
+position:relative;
+height:45px;
+border-bottom:1px solid #334155;
+overflow:hidden;
+}
+
+.horse{
+position:absolute;
+left:0;
+font-size:28px;
+}
+
+#result{
+font-size:20px;
+padding:10px;
+}
+
+.medal{
+font-size:28px;
+}
+
+.highlight{
+background:#15803d;
+padding:15px;
+border-radius:12px;
+margin:12px;
+font-weight:bold;
+}
+
+details{
+margin:10px;
+}
+
+summary{
+font-size:18px;
+padding:10px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+🏇 忘年会記念 GⅠ 🏇
+</header>
+
+<div class="card">
+
+<h3>出走馬</h3>
+
+<div id="horseList"></div>
+
+</div>
+
+<details class="card">
+
+<summary>⚙ 馬名編集</summary>
+
+<div id="editor"></div>
+
+<button onclick="saveNames()">
+保存
+</button>
+
+</details>
+
+<div class="card">
+
+<div id="myHorse"></div>
+
+<div id="countdown"></div>
+
+<button id="startBtn">
+レース開始！
+</button>
+
+</div>
+
+<div class="card">
+<div id="commentary"></div>
+</div>
+
+<div class="track" id="track"></div>
+
+<div id="result"></div>
+
+<script>
+
+let horseNames =
+JSON.parse(localStorage.getItem("horseNames"));
+
+if(!horseNames){
+
+horseNames = [
+"ビールキング",
+"カンパイダッシュ",
+"エダマメスター",
+"ノミホウダイ",
+"ワスレカイネン",
+"ダイエットムリ",
+"ニジカイオー",
+"ボーナスドリーム"
+];
+
+}
+
+const resultOrder = [
+2,
+6,
+0,
+4,
+1,
+7,
+3,
+5
+];
+
+const horseList =
+document.getElementById("horseList");
+
+const editor =
+document.getElementById("editor");
+
+function renderNames(){
+
+horseList.innerHTML="";
+editor.innerHTML="";
+
+horseNames.forEach((name,index)=>{
+
+horseList.innerHTML +=
+`<div>${index+1}番 ${name}</div>`;
+
+editor.innerHTML +=
+`
+<input
+id="name${index}"
+value="${name}">
+`;
+
+});
+
+}
+
+renderNames();
+
+function saveNames(){
+
+horseNames=[];
+
+for(let i=0;i<8;i++){
+
+horseNames.push(
+document.getElementById(
+`name${i}`
+).value
+);
+
+}
+
+localStorage.setItem(
+"horseNames",
+JSON.stringify(horseNames)
+);
+
+location.reload();
+
+}
+
+const urlParams =
+new URLSearchParams(
+window.location.search
+);
+
+const myHorse =
+parseInt(urlParams.get("horse"));
+
+if(myHorse){
+
+document.getElementById(
+"myHorse"
+).innerHTML = `
+あなたの馬
+<br>
+<h2>
+${myHorse}番
+${horseNames[myHorse-1]}
+</h2>
+`;
+}
+
+const track =
+document.getElementById("track");
+
+horseNames.forEach((name,index)=>{
+
+track.innerHTML += `
+<div class="lane">
+
+<div
+class="horse"
+id="horse${index}">
+🐎
+</div>
+
+</div>
+`;
+
+});
+
+document
+.getElementById("startBtn")
+.addEventListener("click", startCountdown);
+
+function startCountdown(){
+
+document
+.getElementById("startBtn")
+.style.display="none";
+
+let count = 3;
+
+const cd =
+setInterval(()=>{
+
+document
+.getElementById("countdown")
+.innerHTML=count;
+
+count--;
+
+if(count<0){
+
+clearInterval(cd);
+
+document
+.getElementById("countdown")
+.innerHTML="GO!";
+
+navigator.vibrate?.(300);
+
+setTimeout(startRace,1000);
+
+}
+
+},1000);
+
+}
+
+function startRace(){
+
+document
+.getElementById("countdown")
+.innerHTML="";
+
+const commentary=
+document.getElementById(
+"commentary"
+);
+
+commentary.innerHTML=
+"各馬ゲートイン完了！";
+
+setTimeout(()=>{
+commentary.innerHTML=
+"スタートしました！";
+},1000);
+
+setTimeout(()=>{
+commentary.innerHTML=
+`先頭は ${horseNames[2]}！`;
+},3000);
+
+setTimeout(()=>{
+commentary.innerHTML=
+`${horseNames[6]} が差を詰める！`;
+},5000);
+
+setTimeout(()=>{
+commentary.innerHTML=
+"残り200m！";
+},7000);
+
+setTimeout(()=>{
+commentary.innerHTML=
+"ゴーーーーール！！";
+},9000);
+
+resultOrder.forEach(
+(horse,rank)=>{
+
+const finishTime =
+4 + rank * 0.6;
+
+document
+.getElementById(
+`horse${horse}`
+)
+.style.transition =
+`${finishTime}s linear`;
+
+document
+.getElementById(
+`horse${horse}`
+)
+.style.left="90%";
+
+});
+
+setTimeout(showPhoto,10000);
+
+}
+
+function showPhoto(){
+
+document
+.getElementById("commentary")
+.innerHTML=
+
+`
+📷 PHOTO
+
+<br><br>
+
+結果判定中...
+`;
+
+setTimeout(showResult,2500);
+
+}
+
+function showResult(){
+
+let html =
+"<h2>🏆 結果発表 🏆</h2>";
+
+resultOrder.forEach(
+(horse,index)=>{
+
+let medal="";
+
+if(index===0) medal="🥇";
+if(index===1) medal="🥈";
+if(index===2) medal="🥉";
+
+html += `
+<div class="medal">
+
+${medal}
+${index+1}着
+
+${horse+1}番
+
+${horseNames[horse]}
+
+</div>
+`;
+
+});
+
+if(myHorse){
+
+const rank =
+resultOrder.indexOf(myHorse-1)+1;
+
+let prize =
+"参加賞";
+
+if(rank===1)
+prize="🥇金ステッカー";
+
+if(rank===2)
+prize="🥈銀ステッカー";
+
+if(rank===3)
+prize="🥉銅ステッカー";
+
+html += `
+
+<div class="highlight">
+
+あなたの馬
+
+${myHorse}番
+${horseNames[myHorse-1]}
+
+<br><br>
+
+順位：${rank}着
+
+<br><br>
+
+獲得景品
+
+${prize}
+
+</div>
+
+`;
+
+}
+
+document.getElementById(
+"result"
+).innerHTML=html;
+
+}
+
+</script>
+
+</body>
+</html>
