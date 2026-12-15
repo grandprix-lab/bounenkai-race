@@ -1,11 +1,16 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>忘年会記念 GⅠ</title>
 
 <style>
+
+/* ===== 基本設定 ===== */
+
 * {
   box-sizing: border-box;
 }
@@ -48,11 +53,26 @@ body {
   line-height: 1.3;
 }
 
+.title .grade {
+  display: block;
+  font-size: 1.4em;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.title .race-name {
+  display: block;
+}
+
 .card {
   width: 100%;
   max-width: 460px;
   padding: 25px 18px;
-  background: linear-gradient(145deg, #204237, #0b211a);
+  background: linear-gradient(
+    145deg,
+    #204237,
+    #0b211a
+  );
   border: 1px solid #bd9c5b;
   border-radius: 16px;
   box-shadow: 0 15px 35px #0008;
@@ -64,11 +84,19 @@ button {
   margin-top: 22px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(90deg, #bd9144, #ffe7a2);
+  background: linear-gradient(
+    90deg,
+    #bd9144,
+    #ffe7a2
+  );
   color: #18251b;
   font-size: 19px;
   font-weight: bold;
   cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
 }
 
 input {
@@ -87,7 +115,7 @@ input {
   line-height: 1.8;
 }
 
-/* 競馬中継画面 */
+/* ===== レース中継 ===== */
 
 .broadcast {
   width: 100%;
@@ -101,9 +129,11 @@ input {
   overflow: hidden;
   border: 2px solid #d6b76c;
   border-radius: 12px;
-  background: linear-gradient(#91b9c0 45%, #267544 45%);
+  background: #173f2c;
   box-shadow: 0 15px 40px #0009;
 }
+
+/* 2枚を重ねてフェードさせる */
 
 .race-photo {
   position: absolute;
@@ -112,6 +142,7 @@ input {
   height: 100%;
   object-fit: cover;
   opacity: 0;
+  transition: opacity 0.6s ease;
 }
 
 .race-photo.visible {
@@ -119,30 +150,42 @@ input {
 }
 
 .race-photo.zoom {
-  animation: cameraZoom 4.5s ease-in-out forwards;
+  animation: cameraZoom 5s ease-in-out forwards;
 }
 
 .race-photo.pan {
-  animation: cameraPan 4.5s ease-in-out forwards;
+  animation: cameraPan 5s ease-in-out forwards;
 }
 
 .race-photo.fast {
-  animation: cameraFast 3.5s ease-out forwards;
+  animation: cameraFast 4s ease-out forwards;
 }
 
 @keyframes cameraZoom {
-  from { transform: scale(1); }
-  to { transform: scale(1.18); }
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.18);
+  }
 }
 
 @keyframes cameraPan {
-  from { transform: scale(1.14) translateX(-3%); }
-  to { transform: scale(1.2) translateX(3%); }
+  from {
+    transform: scale(1.12) translateX(-3%);
+  }
+  to {
+    transform: scale(1.18) translateX(3%);
+  }
 }
 
 @keyframes cameraFast {
-  from { transform: scale(1.02); }
-  to { transform: scale(1.25) translateX(-2%); }
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.25) translateX(-2%);
+  }
 }
 
 .live-label {
@@ -154,7 +197,7 @@ input {
   padding: 6px 10px;
   font-size: 12px;
   font-weight: bold;
-  z-index: 2;
+  z-index: 3;
 }
 
 .caption {
@@ -167,7 +210,7 @@ input {
   border-top: 3px solid #d6b76c;
   font-size: clamp(15px, 4vw, 20px);
   font-weight: bold;
-  z-index: 2;
+  z-index: 3;
 }
 
 #raceTitle {
@@ -197,7 +240,7 @@ input {
   background: #f1d38a;
 }
 
-/* スタート演出 */
+/* ===== スタート演出 ===== */
 
 .flash {
   position: fixed;
@@ -218,7 +261,7 @@ input {
   100% { opacity: 0; }
 }
 
-/* 写真判定 */
+/* ===== 写真判定 ===== */
 
 .photo-title {
   font-size: clamp(40px, 11vw, 60px);
@@ -235,7 +278,7 @@ input {
   to { opacity: 0.25; }
 }
 
-/* 結果発表 */
+/* ===== 結果発表 ===== */
 
 .rank {
   font-size: clamp(75px, 23vw, 120px);
@@ -275,7 +318,7 @@ input {
   color: #f1d38a;
 }
 
-/* 紙吹雪 */
+/* ===== 紙吹雪 ===== */
 
 .confetti {
   position: fixed;
@@ -295,43 +338,53 @@ input {
 
 @keyframes fall {
   to {
-    transform: translateY(110vh) rotate(900deg);
+    transform:
+      translateY(110vh)
+      rotate(900deg);
   }
 }
-
-/* hidden属性を確実に反映 */
 
 [hidden] {
   display: none !important;
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- オープニング -->
+<!-- ===== ① オープニング ===== -->
 
 <section id="opening" class="screen active">
-  <p class="gold">BOUNENKAI GRAND PRIX</p>
+
+  <p class="gold">
+    BOUNENKAI GRAND PRIX
+  </p>
 
   <h1 class="title">
-    忘年会記念<br>GⅠ
+    <span class="grade">GⅠ</span>
+    <span class="race-name">忘年会記念</span>
   </h1>
 
   <p>今宵、運命の着順が決まる。</p>
 
   <div class="card">
-    <h3 class="gold">SPECIAL RACE</h3>
-    <p id="entryInfo"></p>
-    <button id="openButton">出走登録へ</button>
+    <button id="openButton">
+      出走登録へ
+    </button>
   </div>
+
 </section>
 
-<!-- 馬名登録 -->
+
+<!-- ===== ② 馬名登録 ===== -->
 
 <section id="register" class="screen">
+
   <div class="card">
+
     <h2>出走登録</h2>
+
     <p>あなたの馬名を入力してください</p>
 
     <input
@@ -346,18 +399,26 @@ input {
     <button id="registerButton">
       この馬名で登録
     </button>
+
   </div>
+
 </section>
 
-<!-- 登録完了 -->
+
+<!-- ===== ③ 登録完了 ===== -->
 
 <section id="ready" class="screen">
+
   <div class="card">
+
     <p class="gold">ENTRY CONFIRMED</p>
+
     <h2>出走登録完了</h2>
 
     <h1 id="entryNumber" class="gold"></h1>
+
     <h2 id="registeredName"></h2>
+
     <p id="odds"></p>
 
     <button id="startButton">
@@ -367,22 +428,36 @@ input {
     <p class="small">
       音量を上げてお楽しみください
     </p>
+
   </div>
+
 </section>
 
-<!-- レース中継 -->
+
+<!-- ===== ④ レース中継 ===== -->
 
 <section id="race" class="screen">
+
   <div class="broadcast">
-    <p class="gold">LIVE RACE BROADCAST</p>
+
+    <p class="gold">
+      LIVE RACE BROADCAST
+    </p>
 
     <h2 id="raceTitle">本馬場入場</h2>
 
     <div class="race-frame">
+
       <img
-        id="racePhoto"
+        id="photoA"
         class="race-photo"
-        alt="競馬レース映像"
+        alt="競馬中継"
+      >
+
+      <img
+        id="photoB"
+        class="race-photo"
+        alt=""
       >
 
       <div class="live-label">
@@ -392,6 +467,7 @@ input {
       <div id="raceCaption" class="caption">
         まもなく発走です
       </div>
+
     </div>
 
     <p id="raceSub"></p>
@@ -399,25 +475,35 @@ input {
     <div class="progress">
       <div id="progressBar"></div>
     </div>
+
   </div>
+
 </section>
 
-<!-- 写真判定 -->
+
+<!-- ===== ⑤ 写真判定 ===== -->
 
 <section id="photo" class="screen">
+
   <div class="photo-title">
     PHOTO<br>FINISH
   </div>
 
-  <h2 class="blink">写真判定中...</h2>
+  <h2 class="blink">
+    写真判定中...
+  </h2>
 
   <p>着順確定までお待ちください</p>
+
 </section>
 
-<!-- 結果発表 -->
+
+<!-- ===== ⑥ 結果発表 ===== -->
 
 <section id="result" class="screen">
+
   <div class="card">
+
     <p class="gold">OFFICIAL RESULT</p>
 
     <h2 id="resultName"></h2>
@@ -425,31 +511,39 @@ input {
     <p id="resultLead">結果は...</p>
 
     <div id="resultDetails" hidden>
+
       <div id="rankDisplay" class="rank"></div>
+
       <h2 id="resultMessage"></h2>
+
       <h2 id="prize"></h2>
+
       <p id="exchangeMessage" class="small"></p>
+
     </div>
+
   </div>
+
 </section>
 
 <div id="flash" class="flash"></div>
 <div id="confetti" class="confetti"></div>
 
+
 <script>
 "use strict";
 
-/* =========================
+/* =====================================
    管理者設定
-========================= */
+===================================== */
 
 const PARTICIPANTS = 30;
 
 const RACE_SEED = "bounenkai-2026-photo-race1";
 
-/* =========================
+/* =====================================
    基本処理
-========================= */
+===================================== */
 
 const $ = id => document.getElementById(id);
 
@@ -470,25 +564,23 @@ let raceStarted = false;
 let audioContext = null;
 
 function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(s => {
-    s.classList.remove("active");
-  });
+
+  document.querySelectorAll(".screen")
+    .forEach(screen => {
+      screen.classList.remove("active");
+    });
 
   $(id).classList.add("active");
 
   window.scrollTo(0, 0);
 }
 
-$("entryInfo").textContent =
-  validId
-    ? "ENTRY No." + participantId
-    : "お試しモード";
-
-/* =========================
-   重複しない順位を割り当て
-========================= */
+/* =====================================
+   順位を重複なく割り当て
+===================================== */
 
 function hashString(text) {
+
   let hash = 2166136261;
 
   for (let i = 0; i < text.length; i++) {
@@ -500,6 +592,7 @@ function hashString(text) {
 }
 
 function createRankTable() {
+
   const ranks = Array.from(
     { length: PARTICIPANTS },
     (_, i) => i + 1
@@ -510,6 +603,7 @@ function createRankTable() {
   );
 
   function random() {
+
     state ^= state << 13;
     state ^= state >>> 17;
     state ^= state << 5;
@@ -518,7 +612,10 @@ function createRankTable() {
   }
 
   for (let i = ranks.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
+
+    const j = Math.floor(
+      random() * (i + 1)
+    );
 
     [ranks[i], ranks[j]] =
       [ranks[j], ranks[i]];
@@ -531,17 +628,18 @@ const rankTable = createRankTable();
 
 const myRank = validId
   ? rankTable[participantId - 1]
-  : 10;
+  : null;
 
-/* =========================
+/* =====================================
    画面操作
-========================= */
+===================================== */
 
 $("openButton").addEventListener("click", () => {
   showScreen("register");
 });
 
 $("registerButton").addEventListener("click", () => {
+
   const name = $("horseName").value.trim();
 
   if (!name) {
@@ -553,7 +651,7 @@ $("registerButton").addEventListener("click", () => {
   currentHorseName = name;
 
   $("entryNumber").textContent =
-    validId ? "No." + participantId : "DEMO";
+    validId ? "No." + participantId : "";
 
   $("registeredName").textContent = name;
 
@@ -565,16 +663,17 @@ $("registerButton").addEventListener("click", () => {
     (value % PARTICIPANTS + 1) +
     "番人気 / " +
     (2 + (value % 380) / 10).toFixed(1) +
-    "倍（演出用）";
+    "倍";
 
   showScreen("ready");
 });
 
-/* =========================
-   効果音
-========================= */
+/* =====================================
+   音声
+===================================== */
 
 function playTone(frequency, duration, delay = 0) {
+
   if (!audioContext) return;
 
   const osc = audioContext.createOscillator();
@@ -586,11 +685,15 @@ function playTone(frequency, duration, delay = 0) {
   osc.frequency.value = frequency;
 
   gain.gain.setValueAtTime(0.001, start);
+
   gain.gain.linearRampToValueAtTime(
-    0.05, start + 0.03
+    0.05,
+    start + 0.03
   );
+
   gain.gain.exponentialRampToValueAtTime(
-    0.001, start + duration
+    0.001,
+    start + duration
   );
 
   osc.connect(gain);
@@ -601,7 +704,7 @@ function playTone(frequency, duration, delay = 0) {
 }
 
 function playFanfare() {
-  // オリジナルのファンファーレ風効果音
+
   const notes = [
     392, 523, 659, 784,
     659, 784, 988, 1047
@@ -613,14 +716,15 @@ function playFanfare() {
 }
 
 function vibrate(pattern) {
+
   if (navigator.vibrate) {
     navigator.vibrate(pattern);
   }
 }
 
-/* =========================
-   写真の切り替え
-========================= */
+/* =====================================
+   写真の事前読み込み
+===================================== */
 
 const imageFiles = [
   "scene1.png",
@@ -630,31 +734,87 @@ const imageFiles = [
   "scene5.png"
 ];
 
-// 同じ写真を再表示する場合にも
-// アニメーションを最初から再生する
+const imageCache = [];
 
-function changePhoto(index, effect = "zoom") {
-  const photo = $("racePhoto");
+function preloadImages() {
 
-  photo.className = "race-photo";
+  return Promise.all(
+    imageFiles.map((filename, index) => {
 
-  photo.src = imageFiles[index];
+      return new Promise(resolve => {
 
-  void photo.offsetWidth;
+        const image = new Image();
 
-  photo.classList.add("visible", effect);
+        image.onload = () => {
+          imageCache[index] = filename;
+          resolve(true);
+        };
+
+        image.onerror = () => {
+          imageCache[index] = null;
+          resolve(false);
+        };
+
+        image.src = filename;
+
+      });
+
+    })
+  );
 }
 
-// 画像がない場合は背景色を表示
-$("racePhoto").addEventListener("error", () => {
-  $("racePhoto").classList.remove("visible");
-});
+// ページを開いた時点で読み込み開始
+const imagesReady = preloadImages();
 
-/* =========================
-   スタートのフラッシュ
-========================= */
+/* =====================================
+   写真と実況を同期して切り替える
+===================================== */
+
+let activePhoto = "photoB";
+
+function changeScene(scene) {
+
+  const nextPhotoId =
+    activePhoto === "photoA"
+      ? "photoB"
+      : "photoA";
+
+  const nextPhoto = $(nextPhotoId);
+  const oldPhoto = $(activePhoto);
+
+  const filename = imageCache[scene.image];
+
+  if (filename) {
+
+    nextPhoto.className = "race-photo";
+
+    nextPhoto.src = filename;
+
+    // アニメーションをリセット
+    void nextPhoto.offsetWidth;
+
+    nextPhoto.classList.add(
+      scene.effect,
+      "visible"
+    );
+
+    oldPhoto.classList.remove("visible");
+
+    activePhoto = nextPhotoId;
+  }
+
+  // 写真と同じタイミングで文字を変更
+  $("raceTitle").textContent = scene.title;
+  $("raceCaption").textContent = scene.caption;
+  $("raceSub").textContent = scene.sub;
+}
+
+/* =====================================
+   スタート演出
+===================================== */
 
 function flashEffect() {
+
   const flash = $("flash");
 
   flash.classList.remove("active");
@@ -664,150 +824,158 @@ function flashEffect() {
   flash.classList.add("active");
 }
 
-/* =========================
+/* =====================================
    レース展開
-========================= */
+===================================== */
 
 const scenes = [
+
   {
     time: 0,
     title: "本馬場入場",
-    caption: "各馬、決戦の舞台へ！",
-    sub: "いよいよ忘年会記念GⅠが始まります",
+    caption: "まもなく発走です！",
+    sub: "忘年会記念GⅠ 開催",
     image: 0,
     effect: "zoom"
   },
+
   {
-    time: 3500,
-    title: "GⅠ FANFARE",
-    caption: "ファンファーレが鳴り響く！",
-    sub: "栄光をつかむのは誰だ！",
-    image: 0,
-    effect: "pan"
-  },
-  {
-    time: 6500,
+    time: 4000,
     title: "ゲートイン",
-    caption: "各馬、ゲートイン完了！",
+    caption: "各馬ゲートに収まりました！",
     sub: "緊張の一瞬です",
     image: 1,
     effect: "zoom"
   },
+
   {
-    time: 9500,
+    time: 8000,
     title: "START!",
     caption: "スタートしました！",
     sub: "各馬一斉に飛び出した！",
     image: 2,
     effect: "fast"
   },
+
   {
-    time: 13000,
-    title: "向正面",
-    caption: "先頭争いは大混戦！",
-    sub: "各馬、激しい位置取り！",
-    image: 2,
-    effect: "pan"
-  },
-  {
-    time: 16500,
-    title: "第4コーナー",
-    caption: "最後の直線に入りました！",
-    sub: "勝負はここから！",
-    image: 3,
-    effect: "fast"
-  },
-  {
-    time: 20000,
-    title: "残り200m！",
-    caption: "各馬横一線！",
+    time: 12000,
+    title: "最後の直線",
+    caption: "残り200m！各馬横一線！",
     sub: "激しい追い比べ！",
     image: 3,
     effect: "pan"
   },
+
   {
-    time: 23500,
+    time: 18000,
     title: "GOAL!!",
-    caption: "ゴーーーーール！！",
-    sub: "大接戦！写真判定へ！",
+    caption: "ゴーーール！！大接戦！",
+    sub: "着順は写真判定へ！",
     image: 4,
     effect: "zoom"
   }
+
 ];
 
-/* =========================
+/* =====================================
    レース開始
-========================= */
+===================================== */
 
-$("startButton").addEventListener("click", () => {
-  if (raceStarted) return;
+$("startButton").addEventListener(
+  "click",
+  async () => {
 
-  raceStarted = true;
+    if (raceStarted) return;
 
-  try {
-    const AudioClass =
-      window.AudioContext ||
-      window.webkitAudioContext;
+    raceStarted = true;
 
-    if (AudioClass) {
-      audioContext = new AudioClass();
-      audioContext.resume();
+    $("startButton").disabled = true;
+    $("startButton").textContent = "準備中...";
+
+    try {
+
+      const AudioClass =
+        window.AudioContext ||
+        window.webkitAudioContext;
+
+      if (AudioClass) {
+        audioContext = new AudioClass();
+        await audioContext.resume();
+      }
+
+    } catch (error) {
+      console.log("音声再生不可");
     }
-  } catch (error) {
-    console.log("音声を再生できませんでした");
+
+    // 写真の読み込みを待つ
+    await imagesReady;
+
+    showScreen("race");
+
+    runRace();
   }
+);
 
-  showScreen("race");
-
-  runRace();
-});
+/* =====================================
+   レースアニメーション
+===================================== */
 
 function runRace() {
-  const duration = 26000;
+
+  const duration = 23000;
+
   const startTime = performance.now();
 
   let previousScene = -1;
 
+  // オリジナルの短いファンファーレ
+  playFanfare();
+
   function animate(now) {
+
     const elapsed = now - startTime;
 
     if (elapsed >= duration) {
+
       $("progressBar").style.width = "100%";
+
       showPhotoFinish();
+
       return;
     }
 
     let currentScene = 0;
 
     scenes.forEach((scene, index) => {
+
       if (elapsed >= scene.time) {
         currentScene = index;
       }
+
     });
 
     if (currentScene !== previousScene) {
+
       previousScene = currentScene;
 
       const scene = scenes[currentScene];
 
-      $("raceTitle").textContent = scene.title;
-      $("raceCaption").textContent = scene.caption;
-      $("raceSub").textContent = scene.sub;
+      // 写真と文字を同時更新
+      changeScene(scene);
 
-      changePhoto(scene.image, scene.effect);
+      if (currentScene === 2) {
 
-      if (currentScene === 1) {
-        playFanfare();
-      }
-
-      if (currentScene === 3) {
         flashEffect();
+
         vibrate(150);
+
         playTone(660, 0.3);
       }
 
-      if (currentScene === 7) {
+      if (currentScene === 4) {
+
         vibrate([100, 80, 100]);
+
         playTone(880, 0.6);
       }
     }
@@ -821,11 +989,12 @@ function runRace() {
   requestAnimationFrame(animate);
 }
 
-/* =========================
+/* =====================================
    写真判定
-========================= */
+===================================== */
 
 function showPhotoFinish() {
+
   showScreen("photo");
 
   vibrate([80, 80, 80]);
@@ -835,15 +1004,19 @@ function showPhotoFinish() {
   }, 5500);
 }
 
-/* =========================
+/* =====================================
    結果発表
-========================= */
+===================================== */
 
 function showResult() {
+
   showScreen("result");
 
-  $("resultName").textContent = currentHorseName;
-  $("resultLead").textContent = "結果は...";
+  $("resultName").textContent =
+    currentHorseName;
+
+  $("resultLead").textContent =
+    "結果は...";
 
   setTimeout(() => {
     revealRank();
@@ -851,33 +1024,61 @@ function showResult() {
 }
 
 function revealRank() {
-  const rank = myRank;
 
   $("resultDetails").hidden = false;
-  $("resultLead").textContent = "着順確定！";
 
-  $("rankDisplay").textContent = rank + "着";
+  $("resultLead").textContent =
+    "着順確定！";
+
+  // 番号なしの場合は試験用に10着を表示
+  const rank = myRank ?? 10;
+
+  $("rankDisplay").textContent =
+    rank + "着";
+
   $("rankDisplay").className = "rank";
 
   if (rank === 1) {
+
     $("rankDisplay").classList.add("first");
-    $("resultMessage").textContent = "🏆 WINNER!!";
-    $("prize").textContent = "🥇 金ステッカー獲得！";
+
+    $("resultMessage").textContent =
+      "🏆 WINNER!!";
+
+    $("prize").textContent =
+      "🥇 金ステッカー獲得！";
+
   } else if (rank === 2) {
+
     $("rankDisplay").classList.add("second");
-    $("resultMessage").textContent = "🥈 準優勝！";
-    $("prize").textContent = "銀ステッカー獲得！";
+
+    $("resultMessage").textContent =
+      "🥈 準優勝！";
+
+    $("prize").textContent =
+      "銀ステッカー獲得！";
+
   } else if (rank === 3) {
+
     $("rankDisplay").classList.add("third");
-    $("resultMessage").textContent = "🥉 3位入賞！";
-    $("prize").textContent = "銅ステッカー獲得！";
+
+    $("resultMessage").textContent =
+      "🥉 3位入賞！";
+
+    $("prize").textContent =
+      "銅ステッカー獲得！";
+
   } else {
-    $("resultMessage").textContent = "来年リベンジ！";
+
+    $("resultMessage").textContent =
+      "来年リベンジ！";
+
     $("prize").textContent =
       "ご参加ありがとうございました";
   }
 
   if (rank <= 3 && validId) {
+
     $("exchangeMessage").textContent =
       "この画面を幹事に提示してください";
 
@@ -885,17 +1086,20 @@ function revealRank() {
 
     vibrate([150, 100, 150]);
 
-    [523, 659, 784, 1047].forEach((note, i) => {
-      playTone(note, 0.3, i * 0.16);
-    });
+    [523, 659, 784, 1047].forEach(
+      (note, i) => {
+        playTone(note, 0.3, i * 0.16);
+      }
+    );
   }
 }
 
-/* =========================
+/* =====================================
    紙吹雪
-========================= */
+===================================== */
 
 function createConfetti() {
+
   const container = $("confetti");
 
   container.innerHTML = "";
@@ -908,7 +1112,9 @@ function createConfetti() {
   ];
 
   for (let i = 0; i < 90; i++) {
-    const piece = document.createElement("div");
+
+    const piece =
+      document.createElement("div");
 
     piece.className = "piece";
 
@@ -928,6 +1134,7 @@ function createConfetti() {
     container.innerHTML = "";
   }, 5000);
 }
+
 </script>
 
 </body>
