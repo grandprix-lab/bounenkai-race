@@ -1,8 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>忘年会記念 GⅠ</title>
 
 <style>
@@ -186,17 +187,12 @@ input {
   letter-spacing: .08em;
 }
 
-.character-name {
-  font-size: clamp(25px, 7vw, 35px);
-  color: #fff2c7;
-}
-
 .character-note {
   font-size: 14px;
   line-height: 1.6;
 }
 
-/* レース */
+/* レース画面 */
 
 #race {
   padding: 16px 10px;
@@ -376,6 +372,7 @@ input {
   inset: 0;
   pointer-events: none;
   overflow: hidden;
+  z-index: 100;
 }
 
 .piece {
@@ -404,6 +401,7 @@ input {
 
 <section id="opening" class="screen active">
   <div class="card">
+
     <p class="gold">BOUNENKAI GRAND PRIX</p>
 
     <h1>
@@ -413,7 +411,49 @@ input {
 
     <p>今宵、運命の着順が決まる。</p>
 
-    <button id="openButton">出走登録へ</button>
+    <button id="openButton">
+      出走登録へ
+    </button>
+
+  </div>
+</section>
+
+<!-- キャラクター確認 -->
+
+<section id="character" class="screen">
+  <div class="card character-card">
+
+    <p class="gold">YOUR CHARACTER</p>
+
+    <h2>あなたのキャラクター</h2>
+
+    <div id="characterArt" class="character-art">
+
+      <img
+        id="characterImage"
+        src="my-character.png"
+        alt="赤い帽子のあさひくん"
+      >
+
+      <div
+        id="characterFallback"
+        class="character-fallback"
+      >🐤</div>
+
+    </div>
+
+    <p class="selected">
+      赤い帽子のあさひくん
+    </p>
+
+    <p class="character-note">
+      このあさひくんと一緒に勝利を目指せ！
+    </p>
+
+    <button id="selectButton">
+      このキャラに決定！
+    </button>
+
   </div>
 </section>
 
@@ -421,6 +461,7 @@ input {
 
 <section id="register" class="screen">
   <div class="card">
+
     <h2>出走登録</h2>
 
     <p>あなたの馬名を入力してください</p>
@@ -434,48 +475,7 @@ input {
     <p id="inputError" class="error" role="alert"></p>
 
     <button id="registerButton">
-      次へ：マイキャラ確認
-    </button>
-  </div>
-</section>
-
-<!-- キャラクター選択 -->
-
-<section id="character" class="screen">
-  <div class="card character-card">
-
-    <p class="gold">YOUR CHARACTER</p>
-
-    <h2>あなたのキャラクター</h2>
-
-    <div id="characterArt" class="character-art">
-      <img
-        id="characterImage"
-        src="my-character.png"
-        alt="赤い帽子のあさひくん"
-      >
-
-      <div
-        id="characterFallback"
-        class="character-fallback"
-      >🐤</div>
-    </div>
-
-    <p class="selected">
-      赤い帽子のあさひくん
-    </p>
-
-    <h2
-      id="characterHorseName"
-      class="character-name"
-    ></h2>
-
-    <p class="character-note">
-      このあさひくんと一緒に勝利を目指せ！
-    </p>
-
-    <button id="selectButton">
-      このキャラで出走！
+      この馬名で登録
     </button>
 
   </div>
@@ -490,8 +490,6 @@ input {
 
     <h2>出走登録完了</h2>
 
-    <h2 id="entryNumber" class="gold"></h2>
-
     <h2 id="registeredName"></h2>
 
     <p id="odds"></p>
@@ -499,10 +497,6 @@ input {
     <button id="startButton">
       ▶ レース開始
     </button>
-
-    <p class="small">
-      スマホは縦向きのままでお楽しみください
-    </p>
 
   </div>
 </section>
@@ -513,14 +507,17 @@ input {
   <div class="broadcast">
 
     <div class="race-head">
+
       <div class="gold">
         🔴 LIVE 忘年会記念 GⅠ
       </div>
 
       <h2 id="raceTitle"></h2>
+
     </div>
 
     <div class="race-frame">
+
       <img
         id="photoA"
         class="race-photo"
@@ -532,11 +529,15 @@ input {
         class="race-photo"
         alt=""
       >
+
     </div>
 
     <div class="caption-area">
+
       <p id="raceCaption"></p>
+
       <p id="raceSub"></p>
+
     </div>
 
     <div class="progress">
@@ -557,7 +558,9 @@ input {
       PHOTO FINISH
     </div>
 
-    <h2 class="blink">写真判定中...</h2>
+    <h2 class="blink">
+      写真判定中...
+    </h2>
 
     <p>着順確定までお待ちください</p>
 
@@ -586,6 +589,7 @@ input {
       <p id="exchangeMessage" class="small"></p>
 
     </div>
+
   </div>
 </section>
 
@@ -606,7 +610,6 @@ const validRank =
 
 let horseName = "";
 let myRank = null;
-let horseNumber = null;
 let popularity = null;
 let odds = null;
 let started = false;
@@ -643,10 +646,10 @@ function showScreen(id) {
   window.scrollTo(0, 0);
 }
 
-/* 出走登録へ */
+/* オープニング → キャラクター確認 */
 
 $("openButton").addEventListener("click", () => {
-  showScreen("register");
+  showScreen("character");
 });
 
 /* キャラクター画像がない場合 */
@@ -654,6 +657,23 @@ $("openButton").addEventListener("click", () => {
 $("characterImage").addEventListener("error", () => {
   $("characterImage").hidden = true;
   $("characterFallback").style.display = "block";
+});
+
+/* キャラクター決定 → 馬名登録 */
+
+$("selectButton").addEventListener("click", () => {
+  if (!validRank) {
+    alert("指定された参加URLから開いてください");
+    return;
+  }
+
+  $("selectButton").disabled = true;
+
+  $("characterArt").classList.add("bounce");
+
+  setTimeout(() => {
+    showScreen("register");
+  }, 800);
 });
 
 /* 馬名登録 */
@@ -675,48 +695,31 @@ $("registerButton").addEventListener("click", () => {
 
   horseName = name;
 
-  $("characterHorseName").textContent = name;
+  /* 着順を確定 */
+  if (myRank === null) {
+    myRank =
+      rankParam === "random"
+        ? randomInt(4, 8)
+        : Number(rankParam);
 
-  showScreen("character");
-});
+    /* 人気 */
+    popularity = randomInt(1, 8);
 
-/* キャラクター決定 */
+    /* オッズ */
+    const ranges = [
+      [20, 35],
+      [36, 50],
+      [51, 65],
+      [66, 85],
+      [86, 110],
+      [111, 140],
+      [141, 170],
+      [171, 200]
+    ];
 
-$("selectButton").addEventListener("click", () => {
-  if (myRank !== null) return;
-
-  $("selectButton").disabled = true;
-
-  $("characterArt").classList.add("bounce");
-
-  /* 着順 */
-  myRank =
-    rankParam === "random"
-      ? randomInt(4, 8)
-      : Number(rankParam);
-
-  /* 馬番 */
-  horseNumber = randomInt(1, 8);
-
-  /* 人気 */
-  popularity = randomInt(1, 8);
-
-  /* オッズ */
-  const ranges = [
-    [20, 35],
-    [36, 50],
-    [51, 65],
-    [66, 85],
-    [86, 110],
-    [111, 140],
-    [141, 170],
-    [171, 200]
-  ];
-
-  odds = randomInt(...ranges[popularity - 1]) / 10;
-
-  $("entryNumber").textContent =
-    "No." + horseNumber;
+    odds =
+      randomInt(...ranges[popularity - 1]) / 10;
+  }
 
   $("registeredName").textContent = horseName;
 
@@ -724,9 +727,7 @@ $("selectButton").addEventListener("click", () => {
     popularity + "番人気 / " +
     odds.toFixed(1) + "倍";
 
-  setTimeout(() => {
-    showScreen("ready");
-  }, 800);
+  showScreen("ready");
 });
 
 /* レース6場面 */
