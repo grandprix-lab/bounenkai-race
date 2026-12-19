@@ -1,34 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-<meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1, viewport-fit=cover">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>忘年会記念 GⅠ</title>
 
 <style>
-
-/* ===== 基本設定 ===== */
-
 * {
   box-sizing: border-box;
 }
 
-html, body {
+body {
   margin: 0;
-  padding: 0;
-  width: 100%;
-  min-height: 100%;
   background: #071b15;
   color: white;
-  font-family: Arial, sans-serif;
-}
-
-body {
-  overflow-x: hidden;
+  font-family: system-ui, "Noto Sans JP", sans-serif;
+  text-align: center;
 }
 
 .screen {
@@ -36,9 +23,8 @@ body {
   min-height: 100dvh;
   padding: 20px;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  text-align: center;
+  justify-content: center;
 }
 
 .screen.active {
@@ -47,15 +33,11 @@ body {
 
 .card {
   width: 100%;
-  max-width: 460px;
-  padding: 25px 18px;
+  max-width: 480px;
+  padding: 22px 16px;
   border: 2px solid #c9a45c;
-  border-radius: 16px;
-  background: linear-gradient(
-    145deg,
-    #204237,
-    #0b211a
-  );
+  border-radius: 18px;
+  background: linear-gradient(145deg, #204237, #0b211a);
 }
 
 .gold {
@@ -68,28 +50,24 @@ h1, h2, p {
 
 .grade {
   display: block;
-  font-size: 70px;
+  font-size: clamp(60px, 18vw, 86px);
 }
 
 .race-name {
   display: block;
-  font-size: 38px;
+  font-size: clamp(30px, 9vw, 48px);
 }
 
 button {
   width: 100%;
   padding: 16px;
-  margin-top: 20px;
-  border: none;
+  margin-top: 18px;
+  border: 0;
   border-radius: 10px;
-  background: linear-gradient(
-    90deg,
-    #bd9144,
-    #ffe7a2
-  );
+  background: linear-gradient(90deg, #bd9144, #ffe7a2);
   color: #18251b;
   font-size: 19px;
-  font-weight: bold;
+  font-weight: 800;
   cursor: pointer;
 }
 
@@ -102,52 +80,137 @@ input {
   padding: 15px;
   font-size: 20px;
   text-align: center;
+  border: 0;
   border-radius: 10px;
-  border: none;
 }
 
 .small {
   font-size: 13px;
   color: #c0cdc5;
-  line-height: 1.6;
 }
 
 .error {
   color: #ffb5a8;
-  min-height: 1.5em;
+  min-height: 1.4em;
 }
 
-/* ===== レース画面 ===== */
+/* キャラクター選択 */
+
+#character {
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 43%,
+    #7e672f 0%,
+    #17392b 48%,
+    #071b15 85%
+  );
+}
+
+.character-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.character-card::before {
+  content: "";
+  position: absolute;
+  inset: -100px -20px 60px;
+  background: conic-gradient(
+    from 20deg,
+    transparent,
+    #f8d36c66,
+    transparent,
+    #fff1a444,
+    transparent
+  );
+  filter: blur(20px);
+  z-index: -1;
+  animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.character-art {
+  height: clamp(190px, 33dvh, 290px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: reveal .95s cubic-bezier(.2, 1.3, .4, 1) both;
+}
+
+.character-art img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px #ffe09e);
+}
+
+.character-fallback {
+  font-size: 95px;
+  display: none;
+}
+
+.character-art.bounce {
+  animation: hop .7s ease;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(.25) translateY(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hop {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  45% {
+    transform: translateY(-28px);
+  }
+}
+
+.selected {
+  font-weight: 900;
+  color: #ffecae;
+  letter-spacing: .08em;
+}
+
+.character-name {
+  font-size: clamp(25px, 7vw, 35px);
+  color: #fff2c7;
+}
+
+.character-note {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* レース */
 
 #race {
-  padding: 0;
-  justify-content: center;
-  background: #071b15;
+  padding: 16px 10px;
 }
 
-.race-header {
+.broadcast {
   width: 100%;
-  padding: 15px;
-  background: #102d25;
-  border-bottom: 2px solid #c9a45c;
+  max-width: 540px;
 }
-
-.live {
-  color: #f1d38a;
-  font-size: 13px;
-}
-
-#raceTitle {
-  margin: 8px 0 0;
-  font-size: 23px;
-}
-
-/* 画像を中央に配置 */
 
 .race-frame {
-  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
+  position: relative;
   background: black;
   overflow: hidden;
 }
@@ -159,66 +222,68 @@ input {
   height: 100%;
   object-fit: contain;
   opacity: 0;
-  transition: opacity 0.5s;
+  transition: opacity .35s;
 }
 
 .race-photo.visible {
   opacity: 1;
 }
 
-#imageError {
-  display: none;
-  position: absolute;
-  inset: 0;
-  padding: 20px;
-  align-items: center;
-  justify-content: center;
-  background: #101010;
-  color: white;
-  font-size: 14px;
+.race-head {
+  padding: 12px;
+  background: #102d25;
+  border-bottom: 2px solid #c9a45c;
 }
 
-/* ===== 実況テロップ ===== */
+.race-head h2 {
+  margin: 7px 0;
+}
 
 .caption-area {
-  width: 100%;
-  min-height: 150px;
-  padding: 20px 15px;
+  min-height: 130px;
+  padding: 18px 12px;
   background: #102d25;
   border-top: 3px solid #d6b76c;
+  line-height: 1.5;
 }
 
-#raceCaption {
-  font-size: clamp(17px, 5vw, 24px);
-  font-weight: bold;
-  line-height: 1.5;
+.caption-area p {
+  overflow-wrap: anywhere;
   margin: 0;
 }
 
+#raceCaption {
+  font-size: clamp(17px, 4.6vw, 22px);
+  font-weight: 800;
+}
+
 #raceSub {
-  margin-top: 10px;
+  margin-top: 7px;
   color: #f1d38a;
-  font-size: 16px;
-  line-height: 1.5;
 }
 
 .progress {
-  width: 100%;
   height: 5px;
   background: #294737;
 }
 
-#progressBar {
+.progress div {
   width: 0;
   height: 100%;
   background: #f1d38a;
 }
 
-/* ===== 写真判定 ===== */
+.missing {
+  color: #f4c1aa;
+  font-size: 13px;
+  min-height: 1.4em;
+}
+
+/* 写真判定 */
 
 .photo-title {
   font-size: clamp(35px, 9vw, 60px);
-  font-weight: bold;
+  font-weight: 900;
   color: #f1d38a;
 }
 
@@ -228,38 +293,36 @@ input {
 
 @keyframes blink {
   to {
-    opacity: 0.3;
+    opacity: .3;
   }
 }
 
-/* ===== 結果発表 ===== */
+/* 結果発表 */
 
 .rank {
-  font-size: clamp(70px, 20vw, 100px);
-  font-weight: bold;
+  font-size: clamp(70px, 20vw, 110px);
+  font-weight: 900;
   margin: 15px 0;
+  transform-origin: center bottom;
 }
 
 .first {
   color: #ffd700;
-  text-shadow: 0 0 30px #b89600;
 }
 
 .second {
   color: #dce5ee;
-  text-shadow: 0 0 30px #a9b7c5;
 }
 
 .third {
   color: #df9a67;
-  text-shadow: 0 0 30px #a95d32;
 }
 
 .winner {
-  animation: appear 0.8s ease both;
+  animation: pop .8s both;
 }
 
-@keyframes appear {
+@keyframes pop {
   from {
     opacity: 0;
     transform: scale(1.5);
@@ -271,7 +334,7 @@ input {
   }
 }
 
-/* 4〜8着 コテンッ！ */
+/* 4〜8着：コテンッ */
 
 .disappointed {
   color: #c2c8c5;
@@ -302,19 +365,17 @@ input {
   }
 
   100% {
-    transform: rotate(30deg)
-               translateY(10px);
+    transform: rotate(30deg) translateY(10px);
   }
 }
 
-/* ===== 紙吹雪 ===== */
+/* 紙吹雪 */
 
 #confetti {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 100;
 }
 
 .piece {
@@ -327,62 +388,42 @@ input {
 
 @keyframes fall {
   to {
-    transform:
-      translateY(110dvh)
-      rotate(900deg);
+    transform: translateY(110vh) rotate(900deg);
   }
 }
 
 [hidden] {
   display: none !important;
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- ===== オープニング ===== -->
+<!-- オープニング -->
 
 <section id="opening" class="screen active">
-
   <div class="card">
-
-    <p class="gold">
-      BOUNENKAI GRAND PRIX
-    </p>
+    <p class="gold">BOUNENKAI GRAND PRIX</p>
 
     <h1>
       <span class="grade">GⅠ</span>
-      <span class="race-name">
-        忘年会記念
-      </span>
+      <span class="race-name">忘年会記念</span>
     </h1>
 
-    <p>
-      今宵、運命の着順が決まる。
-    </p>
+    <p>今宵、運命の着順が決まる。</p>
 
-    <button id="openButton">
-      出走登録へ
-    </button>
-
+    <button id="openButton">出走登録へ</button>
   </div>
-
 </section>
 
-
-<!-- ===== 馬名登録 ===== -->
+<!-- 馬名登録 -->
 
 <section id="register" class="screen">
-
   <div class="card">
-
     <h2>出走登録</h2>
 
-    <p>
-      あなたの馬名を入力してください
-    </p>
+    <p>あなたの馬名を入力してください</p>
 
     <input
       id="horseName"
@@ -390,26 +431,62 @@ input {
       placeholder="例：アシタヤスミ"
     >
 
-    <p id="inputError" class="error"></p>
+    <p id="inputError" class="error" role="alert"></p>
 
     <button id="registerButton">
-      この馬名で登録
+      次へ：マイキャラ確認
+    </button>
+  </div>
+</section>
+
+<!-- キャラクター選択 -->
+
+<section id="character" class="screen">
+  <div class="card character-card">
+
+    <p class="gold">YOUR CHARACTER</p>
+
+    <h2>あなたのキャラクター</h2>
+
+    <div id="characterArt" class="character-art">
+      <img
+        id="characterImage"
+        src="my-character.png"
+        alt="赤い帽子のあさひくん"
+      >
+
+      <div
+        id="characterFallback"
+        class="character-fallback"
+      >🐤</div>
+    </div>
+
+    <p class="selected">
+      赤い帽子のあさひくん
+    </p>
+
+    <h2
+      id="characterHorseName"
+      class="character-name"
+    ></h2>
+
+    <p class="character-note">
+      このあさひくんと一緒に勝利を目指せ！
+    </p>
+
+    <button id="selectButton">
+      このキャラで出走！
     </button>
 
   </div>
-
 </section>
 
-
-<!-- ===== 登録完了 ===== -->
+<!-- 出走登録完了 -->
 
 <section id="ready" class="screen">
-
   <div class="card">
 
-    <p class="gold">
-      ENTRY CONFIRMED
-    </p>
+    <p class="gold">CHARACTER SELECTED!</p>
 
     <h2>出走登録完了</h2>
 
@@ -424,642 +501,429 @@ input {
     </button>
 
     <p class="small">
-      スマホは縦向きのままで
-      お楽しみください
+      スマホは縦向きのままでお楽しみください
     </p>
 
   </div>
-
 </section>
 
-
-<!-- ===== レース ===== -->
+<!-- レース -->
 
 <section id="race" class="screen">
+  <div class="broadcast">
 
-  <div class="race-header">
+    <div class="race-head">
+      <div class="gold">
+        🔴 LIVE 忘年会記念 GⅠ
+      </div>
 
-    <div class="live">
-      🔴 LIVE 忘年会記念 GⅠ
+      <h2 id="raceTitle"></h2>
     </div>
 
-    <h2 id="raceTitle"></h2>
+    <div class="race-frame">
+      <img
+        id="photoA"
+        class="race-photo"
+        alt="レース画像"
+      >
+
+      <img
+        id="photoB"
+        class="race-photo"
+        alt=""
+      >
+    </div>
+
+    <div class="caption-area">
+      <p id="raceCaption"></p>
+      <p id="raceSub"></p>
+    </div>
+
+    <div class="progress">
+      <div id="progressBar"></div>
+    </div>
+
+    <p id="missing" class="missing"></p>
 
   </div>
-
-  <div class="race-frame">
-
-    <img
-      id="photoA"
-      class="race-photo"
-      alt="レース画像"
-    >
-
-    <img
-      id="photoB"
-      class="race-photo"
-      alt=""
-    >
-
-    <div id="imageError"></div>
-
-  </div>
-
-  <div class="caption-area">
-
-    <p id="raceCaption"></p>
-
-    <p id="raceSub"></p>
-
-  </div>
-
-  <div class="progress">
-    <div id="progressBar"></div>
-  </div>
-
 </section>
 
-
-<!-- ===== 写真判定 ===== -->
+<!-- 写真判定 -->
 
 <section id="photo" class="screen">
-
   <div class="card">
 
     <div class="photo-title">
       PHOTO FINISH
     </div>
 
-    <h2 class="blink">
-      写真判定中...
-    </h2>
+    <h2 class="blink">写真判定中...</h2>
 
-    <p>
-      着順確定までお待ちください
-    </p>
+    <p>着順確定までお待ちください</p>
 
   </div>
-
 </section>
 
-
-<!-- ===== 結果発表 ===== -->
+<!-- 結果発表 -->
 
 <section id="result" class="screen">
-
   <div class="card">
 
-    <p class="gold">
-      OFFICIAL RESULT
-    </p>
+    <p class="gold">OFFICIAL RESULT</p>
 
     <h2 id="resultName"></h2>
 
-    <p id="resultLead">
-      結果は...
-    </p>
+    <p id="resultLead">結果は...</p>
 
     <div id="resultDetails" hidden>
 
-      <div
-        id="rankDisplay"
-        class="rank">
-      </div>
+      <div id="rankDisplay" class="rank"></div>
 
       <h2 id="resultMessage"></h2>
 
-      <div id="prize"></div>
+      <p id="prize"></p>
 
-      <p
-        id="exchangeMessage"
-        class="small">
-      </p>
+      <p id="exchangeMessage" class="small"></p>
 
     </div>
-
   </div>
-
 </section>
 
-
 <div id="confetti"></div>
-
 
 <script>
 "use strict";
 
-/* ===== 基本設定 ===== */
+/* 基本設定 */
 
-const $ = id =>
-  document.getElementById(id);
-
-const params =
-  new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
 
 const rankParam =
-  params.get("rank");
+  new URLSearchParams(location.search).get("rank");
 
 const validRank =
-  ["1", "2", "3", "random"]
-    .includes(rankParam);
+  ["1", "2", "3", "random"].includes(rankParam);
 
 let horseName = "";
-
 let myRank = null;
-
 let horseNumber = null;
-
 let popularity = null;
-
 let odds = null;
-
 let started = false;
-
 let activePhoto = "photoB";
 
-
-/* ===== ランダム整数 ===== */
+/* ランダム整数 */
 
 function randomInt(min, max) {
-
   const range = max - min + 1;
 
-  if (
-    !Number.isSafeInteger(min) ||
-    !Number.isSafeInteger(max) ||
-    range <= 0 ||
-    range > 4294967296
-  ) {
-    throw new Error("Invalid random range");
-  }
-
-  const cryptoObject = window.crypto;
-
-  if (
-    cryptoObject &&
-    typeof cryptoObject.getRandomValues === "function"
-  ) {
-    const values = new Uint32Array(1);
+  if (window.crypto?.getRandomValues) {
+    const a = new Uint32Array(1);
 
     const limit =
       Math.floor(4294967296 / range) * range;
 
-    let value;
-
     do {
-      cryptoObject.getRandomValues(values);
-      value = values[0];
-    } while (value >= limit);
+      crypto.getRandomValues(a);
+    } while (a[0] >= limit);
 
-    return min + (value % range);
+    return min + a[0] % range;
   }
 
   return min + Math.floor(Math.random() * range);
 }
 
-
-/* ===== 画面切り替え ===== */
+/* 画面切り替え */
 
 function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => {
+    s.classList.toggle("active", s.id === id);
+  });
 
-  document
-    .querySelectorAll(".screen")
-    .forEach(screen => {
-
-      screen.classList.remove("active");
-
-    });
-
-  $(id).classList.add("active");
-
+  window.scrollTo(0, 0);
 }
 
+/* 出走登録へ */
 
-/* ===== 出走登録画面 ===== */
-
-$("openButton").onclick = () => {
-
+$("openButton").addEventListener("click", () => {
   showScreen("register");
+});
 
-};
+/* キャラクター画像がない場合 */
 
+$("characterImage").addEventListener("error", () => {
+  $("characterImage").hidden = true;
+  $("characterFallback").style.display = "block";
+});
 
-/* ===== オッズ設定 ===== */
+/* 馬名登録 */
 
-const oddsRanges = [
-
-  [2.0, 3.5],
-
-  [3.6, 5.0],
-
-  [5.1, 6.5],
-
-  [6.6, 8.5],
-
-  [8.6, 11.0],
-
-  [11.1, 14.0],
-
-  [14.1, 17.0],
-
-  [17.1, 20.0]
-
-];
-
-
-/* ===== 馬名登録と抽選 ===== */
-
-$("registerButton").onclick = () => {
-
-  const name =
-    $("horseName").value.trim();
+$("registerButton").addEventListener("click", () => {
+  const name = $("horseName").value.trim();
 
   if (!name) {
-
     $("inputError").textContent =
       "馬名を入力してください";
-
     return;
   }
 
   if (!validRank) {
-
     $("inputError").textContent =
       "指定された参加URLから開いてください";
-
     return;
   }
 
   horseName = name;
 
+  $("characterHorseName").textContent = name;
 
-  /* 着順決定 */
+  showScreen("character");
+});
 
-  if (rankParam === "random") {
+/* キャラクター決定 */
 
-    myRank = randomInt(4, 8);
+$("selectButton").addEventListener("click", () => {
+  if (myRank !== null) return;
 
-  } else {
+  $("selectButton").disabled = true;
 
-    myRank = Number(rankParam);
+  $("characterArt").classList.add("bounce");
 
-  }
+  /* 着順 */
+  myRank =
+    rankParam === "random"
+      ? randomInt(4, 8)
+      : Number(rankParam);
 
-
-  /* 馬番 No.1〜8 */
-
+  /* 馬番 */
   horseNumber = randomInt(1, 8);
 
-
-  /* 人気 1〜8番人気 */
-
+  /* 人気 */
   popularity = randomInt(1, 8);
 
+  /* オッズ */
+  const ranges = [
+    [20, 35],
+    [36, 50],
+    [51, 65],
+    [66, 85],
+    [86, 110],
+    [111, 140],
+    [141, 170],
+    [171, 200]
+  ];
 
-  /* 人気に応じたオッズ */
-
-  const [minOdds, maxOdds] =
-    oddsRanges[popularity - 1];
-
-  const minTenths =
-    Math.round(minOdds * 10);
-
-  const maxTenths =
-    Math.round(maxOdds * 10);
-
-  odds =
-    randomInt(minTenths, maxTenths) / 10;
-
-
-  /* 登録完了画面に表示 */
+  odds = randomInt(...ranges[popularity - 1]) / 10;
 
   $("entryNumber").textContent =
     "No." + horseNumber;
 
-  $("registeredName").textContent =
-    horseName;
+  $("registeredName").textContent = horseName;
 
   $("odds").textContent =
     popularity + "番人気 / " +
     odds.toFixed(1) + "倍";
 
+  setTimeout(() => {
+    showScreen("ready");
+  }, 800);
+});
 
-  showScreen("ready");
-
-};
-
-
-/* ===== レース6場面 ===== */
+/* レース6場面 */
 
 const scenes = [
-
   {
     time: 0,
     image: 1,
     title: "競馬場全景",
-    caption:
-      "さあ、いよいよ忘年会記念の発走です！",
+    caption: "さあ、いよいよ忘年会記念の発走です！",
     sub: ""
   },
-
   {
     time: 6000,
     image: 2,
     title: "ゲートイン",
-    caption:
-      "各あさひくん、ゲートイン完了！",
+    caption: "各あさひくん、ゲートイン完了！",
     sub: ""
   },
-
   {
     time: 12000,
     image: 3,
     title: "START!",
-    caption:
-      "スタートしました！各あさひくん揃ったスタートです！",
+    caption: "スタートしました！各あさひくん揃ったスタートです！",
     sub: ""
   },
-
   {
     time: 19000,
     image: 4,
     title: "最終コーナー",
-    caption:
-      "各あさひくん一団となって最終コーナー！",
-    sub:
-      "勝負は最後の直線です！"
+    caption: "各あさひくん一団となって最終コーナー！",
+    sub: "勝負は最後の直線です！"
   },
-
   {
     time: 26000,
     image: 5,
     title: "最後の直線",
-    caption:
-      "残り200m！外からも迫ってくる！",
-    sub:
-      "これは分からない！"
+    caption: "残り200m！外からも迫ってくる！",
+    sub: "これは分からない！"
   },
-
   {
     time: 34000,
     image: 6,
     title: "GOAL!!",
-    caption:
-      "ゴール！！勝ったのはどのあさひくんだ？",
-    sub:
-      "確定までお待ちください。"
+    caption: "ゴール！！勝ったのはどのあさひくんだ？",
+    sub: "確定までお待ちください。"
   }
-
 ];
 
+/* 画像の事前読み込み */
 
-/* ===== 画像切り替え ===== */
+const imagePromises = Array.from(
+  { length: 6 },
+  (_, i) => new Promise(resolve => {
+    const image = new Image();
+
+    image.onload = () => resolve(image);
+    image.onerror = () => resolve(null);
+
+    image.src = "scene" + (i + 1) + ".png";
+  })
+);
+
+let images = [];
+
+/* 写真と実況の切り替え */
 
 function changeScene(scene) {
-
   const nextId =
     activePhoto === "photoA"
       ? "photoB"
       : "photoA";
 
   const next = $(nextId);
-
   const old = $(activePhoto);
 
-  const imageError = $("imageError");
+  const img = images[scene.image - 1];
 
-  const filename =
-    "scene" + scene.image + ".png";
+  $("missing").textContent = "";
 
-  next.classList.remove("visible");
+  if (img) {
+    next.classList.remove("visible");
+    next.src = img.src;
 
-  next.removeAttribute("src");
-
-  next.onload = () => {
-
-    imageError.style.display = "none";
+    void next.offsetWidth;
 
     next.classList.add("visible");
-
     old.classList.remove("visible");
 
-  };
-
-  next.onerror = () => {
-
-    imageError.textContent =
-      filename + " を読み込めませんでした";
-
-    imageError.style.display = "flex";
-
+    activePhoto = nextId;
+  } else {
+    old.classList.remove("visible");
     next.classList.remove("visible");
 
-    old.classList.remove("visible");
+    $("missing").textContent =
+      "scene" + scene.image + ".png が見つかりません";
+  }
 
-  };
-
-  next.src = filename;
-
-  activePhoto = nextId;
-
-  $("raceTitle").textContent =
-    scene.title;
-
-  $("raceCaption").textContent =
-    scene.caption;
-
-  $("raceSub").textContent =
-    scene.sub;
-
+  $("raceTitle").textContent = scene.title;
+  $("raceCaption").textContent = scene.caption;
+  $("raceSub").textContent = scene.sub;
 }
 
+/* レース開始 */
 
-/* ===== レース開始 ===== */
-
-$("startButton").onclick = () => {
-
-  if (started) {
-    return;
-  }
+$("startButton").addEventListener("click", async () => {
+  if (started) return;
 
   started = true;
 
   $("startButton").disabled = true;
+  $("startButton").textContent = "画像を準備中...";
+
+  images = await Promise.all(imagePromises);
 
   showScreen("race");
 
   runRace();
+});
 
-};
-
-
-/* ===== 40秒レース ===== */
+/* 40秒レース */
 
 function runRace() {
-
   const duration = 40000;
-
   const start = performance.now();
 
   let previous = -1;
 
   function animate(now) {
-
     const elapsed = now - start;
 
     if (elapsed >= duration) {
+      $("progressBar").style.width = "100%";
 
-      $("progressBar").style.width =
-        "100%";
+      showScreen("photo");
 
-      showPhotoFinish();
-
+      setTimeout(showResult, 5500);
       return;
     }
 
     let current = 0;
 
-    scenes.forEach((scene, i) => {
-
-      if (elapsed >= scene.time) {
-
+    scenes.forEach((s, i) => {
+      if (elapsed >= s.time) {
         current = i;
-
       }
-
     });
 
     if (current !== previous) {
-
       previous = current;
-
       changeScene(scenes[current]);
-
     }
 
     $("progressBar").style.width =
       (elapsed / duration * 100) + "%";
 
     requestAnimationFrame(animate);
-
   }
 
   requestAnimationFrame(animate);
-
 }
 
-
-/* ===== 写真判定 ===== */
-
-function showPhotoFinish() {
-
-  showScreen("photo");
-
-  setTimeout(showResult, 5500);
-
-}
-
-
-/* ===== 結果発表 ===== */
+/* 結果発表 */
 
 function showResult() {
-
   showScreen("result");
 
-  $("resultName").textContent =
-    horseName;
+  $("resultName").textContent = horseName;
 
   setTimeout(revealRank, 1500);
-
 }
 
-
-/* ===== 着順表示 ===== */
+/* 着順発表 */
 
 function revealRank() {
-
-  if (myRank === null) {
-    return;
-  }
+  if (myRank === null) return;
 
   const rank = myRank;
-
-  const display =
-    $("rankDisplay");
+  const display = $("rankDisplay");
 
   $("resultDetails").hidden = false;
+  $("resultLead").textContent = "着順確定！";
 
-  $("resultLead").textContent =
-    "着順確定！";
-
-  display.textContent =
-    rank + "着";
-
+  display.textContent = rank + "着";
   display.className = "rank";
 
-
-  /* 1着 */
-
-  if (rank === 1) {
-
-    display.classList.add(
-      "first",
-      "winner"
-    );
-
-    $("resultMessage").textContent =
-      "🏆 WINNER!!";
-
-  }
-
-
-  /* 2着 */
-
-  else if (rank === 2) {
-
-    display.classList.add(
-      "second",
-      "winner"
-    );
-
-    $("resultMessage").textContent =
-      "🥈 準優勝！";
-
-  }
-
-
-  /* 3着 */
-
-  else if (rank === 3) {
-
-    display.classList.add(
-      "third",
-      "winner"
-    );
-
-    $("resultMessage").textContent =
-      "🥉 見事入賞！";
-
-  }
-
-
-  /* 4〜8着 */
-
-  else {
-
-    display.classList.add(
-      "disappointed"
-    );
-
-    $("resultMessage").textContent =
-      "来年リベンジ！";
-
-  }
-
-
-  /* 景品当選 */
-
   if (rank <= 3) {
+    display.classList.add(
+      ["first", "second", "third"][rank - 1],
+      "winner"
+    );
+
+    $("resultMessage").textContent = [
+      "🏆 WINNER!!",
+      "🥈 準優勝！",
+      "🥉 見事入賞！"
+    ][rank - 1];
 
     $("prize").innerHTML =
       "おめでとうございます！<br>" +
@@ -1068,113 +932,50 @@ function revealRank() {
     $("exchangeMessage").textContent =
       "この画面を幹事に提示してください";
 
-    createConfetti(rank);
+    confetti(rank);
+  } else {
+    display.classList.add("disappointed");
 
+    $("resultMessage").textContent =
+      "来年リベンジ！";
+
+    $("prize").textContent = "コテンッ！";
   }
-
-
-  /* 4〜8着 */
-
-  else {
-
-    $("prize").textContent =
-      "コテンッ！";
-
-    $("exchangeMessage").textContent =
-      "";
-
-  }
-
 }
 
+/* 金銀銅の紙吹雪 */
 
-/* ===== 金銀銅の紙吹雪 ===== */
+function confetti(rank) {
+  const colors =
+    rank === 1
+      ? ["#ffd700", "#ffec8b", "#daa520"]
+      : rank === 2
+        ? ["#c0c0c0", "#fff", "#91a9bc"]
+        : ["#cd7f32", "#e6a87c", "#b87333"];
 
-function createConfetti(rank) {
+  const root = $("confetti");
 
-  const container =
-    $("confetti");
-
-  container.innerHTML = "";
-
-  let colors;
-
-
-  /* 金 */
-
-  if (rank === 1) {
-
-    colors = [
-      "#ffd700",
-      "#ffec8b",
-      "#daa520",
-      "#fff4b8"
-    ];
-
-  }
-
-
-  /* 銀 */
-
-  else if (rank === 2) {
-
-    colors = [
-      "#c0c0c0",
-      "#ffffff",
-      "#dce5ee",
-      "#91a9bc"
-    ];
-
-  }
-
-
-  /* 銅 */
-
-  else {
-
-    colors = [
-      "#cd7f32",
-      "#e6a87c",
-      "#b87333",
-      "#f2c19a"
-    ];
-
-  }
-
+  root.replaceChildren();
 
   for (let i = 0; i < 110; i++) {
+    const e = document.createElement("div");
 
-    const piece =
-      document.createElement("div");
-
-    piece.className = "piece";
-
-    piece.style.left =
-      Math.random() * 100 + "%";
-
-    piece.style.background =
-      colors[i % colors.length];
-
-    piece.style.animationDuration =
+    e.className = "piece";
+    e.style.left = Math.random() * 100 + "%";
+    e.style.background = colors[i % colors.length];
+    e.style.animationDuration =
       (2 + Math.random() * 2) + "s";
+    e.style.animationDelay =
+      Math.random() * .4 + "s";
 
-    piece.style.animationDelay =
-      Math.random() * 0.4 + "s";
-
-    container.appendChild(piece);
-
+    root.appendChild(e);
   }
 
-
   setTimeout(() => {
-
-    container.innerHTML = "";
-
+    root.replaceChildren();
   }, 5000);
-
 }
 
 </script>
-
 </body>
 </html>
